@@ -116,8 +116,11 @@ def render(data, spec_path, out):
         ax.set(xlim=(-.5, len(xs) - .5), ylim=(len(ys) - .5, -.5))
         ax.set_xticks(range(len(xs)), xs)
         ax.set_yticks(range(len(ys)), ys)
-        fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm, cmap=cmap), ax=ax,
-                     label=spec['colorbar_label'])
+        colorbar = fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm, cmap=cmap), ax=ax,
+                               label=spec['colorbar_label'])
+        # Matplotlib may rasterize a long colorbar automatically, even in SVG/PDF.
+        if colorbar.solids is not None:
+            colorbar.solids.set_rasterized(False)
     else:
         for axis, field in [('x', x), ('y', y)]:
             scale = spec.get(axis + 'scale', 'linear')
