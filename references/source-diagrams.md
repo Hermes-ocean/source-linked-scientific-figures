@@ -1,0 +1,30 @@
+# Scientific diagrams and source-preserving edits
+
+## Evidence ledger before geometry
+
+Use primary provided materials, not a remembered generic pathway. Read captions and adjacent results as well as main text. Inspect original figures for directional arrows, subcellular locations, experimental conditions, panel references and tentative edges. If materials refer to figure03, locate the actual requested figure and its biological sources; do not guess the content of a figure from its ordinal.
+
+Build `source-map.json` with source IDs (file hash, title/version, page/figure/table), entity entries (stable id, exact label, type, compartment, locator), and relation entries (stable id, source, target, activation/inhibition/transport/association, directness, condition, locator, uncertainty). Use a separate claims section for inferred explanations. Do not convert correlation to causality, inhibition to activation, or unresolved mechanisms into certain binding. An entity not established in the actual sources must not appear as established fact. Keep abbreviations consistent with the source. Read the actual primary paper if referenced and accessible using allowed tools; if inaccessible state the precise evidence gap.
+
+Scientific synthesis is required: identify what changes, through which supported intermediates, under which condition, and what consequence is established. Do not simply decorate a paragraph of quotations. Make source-specific causal or observational structure visible. Preserve contradictory/uncertain evidence and use dashed connectors with an explicit legend for proposed relationships.
+
+## Editable implementation
+
+Use SVG `viewBox` and explicit width/height in mm. A typical structure is `g id=panel-A`, `g id=entity-...` with shapes and live text, `g id=relation-...` with path and marker, `g id=legend`. Separate biological compartments and retain their spatial containment. Connector endpoints attach to shape borders, not text centers. Activation uses a clear arrowhead; inhibition uses a perpendicular terminal bar. SVG markers need adequate `markerWidth`, `markerHeight`, `refX` and `viewBox` to avoid clipping. Use Unicode text/tspans for subscripts where supported. Never represent all text as outlines for convenience. Each scientific element gets a ledger ID; metadata may reference the sidecar but does not replace the visible label.
+
+Avoid connectors crossing entity labels. Route elbows through whitespace, separate parallel relations, align group boxes and preserve reading order. Use a restrained color palette for semantic roles and explain it. Check the figure in grayscale and at final size. A readable full scientific explanation and correct edges are more important than excessive icons. Draw native shapes; AI-generated biological illustrations are unsuitable for exact evidence-bound labels and numerical plots.
+
+Render actual SVG to PNG/PDF using available Inkscape or CairoSVG, e.g. `cairosvg.svg2png(url=...,write_to=...,output_width=...)` and `svg2pdf`. Check physical PNG DPI explicitly after conversion; renderer defaults may be 96 DPI. A matplotlib-generated equivalent PDF must be compared for labels, connectors and layout to avoid a second inconsistent figure. PDF rendering tools and Office rendering are environment-dependent: discover them instead of inventing their output.
+
+## Source-preserving edits
+
+`scripts/svg_edit.py` is a conservative reusable patch helper. Example invocation:
+`python SKILL_DIR/scripts/svg_edit.py --source original.svg --patches patch.json --output revised.svg --log change-log.json`.
+The patch file is a JSON array, e.g. `[{"id":"label-dose","attributes":{"font-size":"12"},"reason":"requested readable label"}]`.
+Use `text` to replace a leaf text/tspan and `source` for its scientific evidence locator. Null attribute values remove that attribute. It refuses missing/duplicate IDs, nested text replacement, ID changes and source overwrites. It compares every untargeted XML field before writing. The helper intentionally cannot create/remove entities or relations: use a deliberate custom edit when the case calls for structural changes, and retain the same before/after scientific inventory checks. It preserves scientific content for presentation edits but cannot detect the meaning of a targeted text change or guarantee CSS/rendering behavior.
+
+1. Hash and copy the source to the work directory. Inspect namespace, layers, text, IDs, embedded images, fonts, style declarations, transforms and document dimensions. Record an inventory of panels/entities/relations before editing. For PPTX inspect actual slides/shapes and use a native editing library; for SVG use namespace-aware XML and targeted element changes.
+2. Map requested changes to actual element IDs or explicit groups. Change presentation only where requested; never silently alter source data, words, connectivity, compartment identity or panel order. If a textual correction changes scientific meaning, it needs support from the provided material and a change-log entry.
+3. Preserve original groups and editable text; avoid flattening, whole-figure raster replacement, or recreating unaffected panels. CSS rules and inherited transforms matter: changing a child attribute may have no visual effect. Preserve baseline files separately; output a distinct revised filename.
+4. Write `change-log.json`: input/output hashes; operation, element ID, old/new value, reason and supporting locator; whether user/material confirmation was available. Verify unchanged semantic elements and mappings by comparing before/after inventories, not just visual similarity. Verify requested edits are visible in the final rendering. An alignment change can modify coordinates while preserving label and scientific identity.
+5. Render before and after at the same size and inspect the revised output. Pixel differences show where edits occurred, but are not semantic proof. Label any reconstruction, unavailable original font or unresolved evidence. Deliver native edited source plus exports in the requested formats.
