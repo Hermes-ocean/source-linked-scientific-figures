@@ -1,0 +1,70 @@
+{
+  "entities": [
+    {
+      "id": "sample",
+      "label": "Prepared sample",
+      "compartment": "workflow",
+      "condition": "synthetic",
+      "source_locator": "Synthetic instruction sentence 1"
+    },
+    {
+      "id": "optical",
+      "label": "Optical measurement",
+      "compartment": "workflow",
+      "condition": "synthetic",
+      "source_locator": "Synthetic instruction sentence 1"
+    },
+    {
+      "id": "mass",
+      "label": "Mass measurement",
+      "compartment": "workflow",
+      "condition": "synthetic",
+      "source_locator": "Synthetic instruction sentence 1"
+    },
+    {
+      "id": "integrate",
+      "label": "Evidence synthesis",
+      "compartment": "workflow",
+      "condition": "synthetic",
+      "source_locator": "Synthetic instruction sentence 1"
+    }
+  ],
+  "relations": [
+    {
+      "id": "split-optical",
+      "source": "sample",
+      "target": "optical",
+      "relation": "flow",
+      "uncertain": false,
+      "condition": "synthetic",
+      "source_locator": "Synthetic instruction sentence 1"
+    },
+    {
+      "id": "split-mass",
+      "source": "sample",
+      "target": "mass",
+      "relation": "flow",
+      "uncertain": false,
+      "condition": "synthetic",
+      "source_locator": "Synthetic instruction sentence 1"
+    },
+    {
+      "id": "merge-optical",
+      "source": "optical",
+      "target": "integrate",
+      "relation": "flow",
+      "uncertain": false,
+      "condition": "synthetic",
+      "source_locator": "Synthetic instruction sentence 1"
+    },
+    {
+      "id": "merge-mass",
+      "source": "mass",
+      "target": "integrate",
+      "relation": "flow",
+      "uncertain": false,
+      "condition": "synthetic",
+      "source_locator": "Synthetic instruction sentence 1"
+    }
+  ]
+}

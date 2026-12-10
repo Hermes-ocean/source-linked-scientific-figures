@@ -1,0 +1,178 @@
+{
+  "case_id": "synthetic-interface-only",
+  "title": "SYNTHETIC EXAMPLE: parallel measurement route",
+  "canvas": [
+    1200,
+    600
+  ],
+  "width_mm": 180,
+  "height_mm": 90,
+  "sources": {
+    "demo": {
+      "locator": "Synthetic instruction: split the prepared sample into optical and mass measurements; integrate both outputs.",
+      "synthetic": true
+    }
+  },
+  "items": [
+    {
+      "id": "title",
+      "kind": "text",
+      "role": "decoration",
+      "x": 60,
+      "y": 50,
+      "label": "SYNTHETIC EXAMPLE \u00b7 parallel measurement route",
+      "font_size": 29
+    },
+    {
+      "id": "sample",
+      "kind": "rect",
+      "label": "Prepared sample",
+      "x": 60,
+      "y": 240,
+      "w": 240,
+      "h": 100,
+      "font_size": 25,
+      "evidence": [
+        "demo"
+      ],
+      "compartment": "workflow",
+      "condition": "synthetic"
+    },
+    {
+      "id": "optical",
+      "kind": "rect",
+      "label": "Optical measurement",
+      "x": 440,
+      "y": 100,
+      "w": 300,
+      "h": 100,
+      "font_size": 25,
+      "evidence": [
+        "demo"
+      ],
+      "compartment": "workflow",
+      "condition": "synthetic"
+    },
+    {
+      "id": "mass",
+      "kind": "rect",
+      "label": "Mass measurement",
+      "x": 440,
+      "y": 380,
+      "w": 300,
+      "h": 100,
+      "font_size": 25,
+      "evidence": [
+        "demo"
+      ],
+      "compartment": "workflow",
+      "condition": "synthetic"
+    },
+    {
+      "id": "integrate",
+      "kind": "rect",
+      "label": "Evidence synthesis",
+      "x": 870,
+      "y": 240,
+      "w": 280,
+      "h": 100,
+      "font_size": 25,
+      "evidence": [
+        "demo"
+      ],
+      "compartment": "workflow",
+      "condition": "synthetic"
+    },
+    {
+      "id": "legend",
+      "kind": "text",
+      "role": "decoration",
+      "x": 60,
+      "y": 550,
+      "label": "Arrows: supported sequence \u00b7 Branches: parallel analyses \u00b7 Not experimental results",
+      "font_size": 23
+    }
+  ],
+  "edges": [
+    {
+      "id": "split-optical",
+      "from": "sample",
+      "to": "optical",
+      "via": [
+        [
+          350,
+          290
+        ],
+        [
+          350,
+          150
+        ]
+      ],
+      "relation": "flow",
+      "evidence": [
+        "demo"
+      ],
+      "condition": "synthetic"
+    },
+    {
+      "id": "split-mass",
+      "from": "sample",
+      "to": "mass",
+      "via": [
+        [
+          350,
+          290
+        ],
+        [
+          350,
+          430
+        ]
+      ],
+      "relation": "flow",
+      "evidence": [
+        "demo"
+      ],
+      "condition": "synthetic"
+    },
+    {
+      "id": "merge-optical",
+      "from": "optical",
+      "to": "integrate",
+      "via": [
+        [
+          800,
+          150
+        ],
+        [
+          800,
+          290
+        ]
+      ],
+      "relation": "flow",
+      "evidence": [
+        "demo"
+      ],
+      "condition": "synthetic"
+    },
+    {
+      "id": "merge-mass",
+      "from": "mass",
+      "to": "integrate",
+      "via": [
+        [
+          800,
+          430
+        ],
+        [
+          800,
+          290
+        ]
+      ],
+      "relation": "flow",
+      "evidence": [
+        "demo"
+      ],
+      "condition": "synthetic"
+    }
+  ]
+}

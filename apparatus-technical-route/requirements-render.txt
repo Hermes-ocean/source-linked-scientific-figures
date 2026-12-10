@@ -1,0 +1,5 @@
+# Optional alternatives; use an already-installed renderer first.
+# CairoSVG additionally needs the OS Cairo library.
+CairoSVG>=2.7,<3
+# Requires an installed Chromium-family browser or playwright install chromium.
+playwright>=1.40,<2

@@ -1,0 +1,54 @@
+{
+  "scope": "local synthetic checks only; no official-case performance claim",
+  "checks": [
+    {
+      "check": "deterministic editable vector composition",
+      "status": "passed"
+    },
+    {
+      "check": "reject unknown scientific evidence IDs",
+      "status": "passed"
+    },
+    {
+      "check": "source-preserving patch and source-overwrite refusal",
+      "status": "passed"
+    },
+    {
+      "check": "real CSV to editable chart, PNG/PDF and independent row audit",
+      "status": "passed"
+    },
+    {
+      "check": "independent audit detects wrong plotted value",
+      "status": "passed"
+    },
+    {
+      "check": "reject nonfinite chart data",
+      "status": "passed"
+    },
+    {
+      "check": "native chart composition keeps live text and namespaced data marks",
+      "status": "passed"
+    },
+    {
+      "check": "real 300 DPI PNG and single-page vector/text PDF at physical dimensions",
+      "status": "passed"
+    },
+    {
+      "check": "detect reversed source, wrong relation, condition and missing entity",
+      "status": "passed"
+    },
+    {
+      "check": "explicit apparatus ports attach to correct border and reject unknown port",
+      "status": "passed"
+    },
+    {
+      "check": "portable UTF-8 package, size limits and no embedded token/local author path",
+      "status": "passed"
+    }
+  ],
+  "version": "2.0.0",
+  "visual_inspection": {
+    "route_png": "inspected, readable labels and directional branches",
+    "chart_png": "inspected, visible series, error bars and units"
+  }
+}

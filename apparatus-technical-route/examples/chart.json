@@ -1,0 +1,8 @@
+{
+  "kind": "line", "x": "time", "y": "response", "series": "condition",
+  "error": "sem", "error_definition": "supplied SEM, synthetic example",
+  "xlabel": "Time (h)", "ylabel": "Response (relative units)",
+  "title": "Synthetic interface example", "width_mm": 120, "height_mm": 85,
+  "dpi": 300, "formats": ["svg", "png", "pdf"],
+  "style": {"font_family": "DejaVu Sans", "font_size": 9, "line_width": 1.2}
+}
