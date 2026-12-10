@@ -1,0 +1,27 @@
+{
+  "case_id": "synthetic-interface-example",
+  "title": "SYNTHETIC EXAMPLE — editable scientific narrative",
+  "width_mm": 180,
+  "height_mm": 105,
+  "canvas": [1200, 700],
+  "sources": {
+    "demo": {"locator": "Synthetic interface example only; no experimental claim", "synthetic": true}
+  },
+  "items": [
+    {"id":"headline","kind":"text","role":"decoration","x":45,"y":55,"label":"SYNTHETIC EXAMPLE · an editable narrative","font_size":32},
+    {"id":"question","kind":"rect","x":45,"y":115,"w":300,"h":125,"label":"Question\nIntervention alters X?","font_size":24,"evidence":["demo"]},
+    {"id":"method","kind":"rect","x":450,"y":115,"w":300,"h":125,"label":"Method\nCompare conditions","font_size":24,"evidence":["demo"]},
+    {"id":"result","kind":"rect","x":855,"y":115,"w":300,"h":125,"label":"Result\nSupported change","font_size":24,"fill":"#FFF3E8","evidence":["demo"]},
+    {"id":"compartment","kind":"rect","role":"decoration","x":270,"y":325,"w":660,"h":170,"label":"","fill":"#F8FAFC","rx":35},
+    {"id":"entity-a","kind":"ellipse","x":310,"y":365,"w":200,"h":90,"label":"Entity A","evidence":["demo"]},
+    {"id":"entity-b","kind":"ellipse","x":690,"y":365,"w":200,"h":90,"label":"Entity B","fill":"#FFF3E8","evidence":["demo"]},
+    {"id":"legend","kind":"text","x":270,"y":535,"label":"Dashed bar = hypothetical inhibition (example only)","font_size":25,"evidence":["demo"]},
+    {"id":"conclusion","kind":"text","x":45,"y":615,"label":"Conclusion: qualify the claim by its actual system and condition.","font_size":27,"evidence":["demo"]},
+    {"id":"disclaimer","kind":"text","role":"decoration","x":45,"y":665,"label":"Interface demonstration only · Replace all content and evidence for a real case.","font_size":24}
+  ],
+  "edges": [
+    {"id":"question-to-method","from":"question","to":"method","relation":"flow","evidence":["demo"]},
+    {"id":"method-to-result","from":"method","to":"result","relation":"flow","evidence":["demo"]},
+    {"id":"a-inhibits-b","from":"entity-a","to":"entity-b","relation":"inhibition","uncertain":true,"evidence":["demo"]}
+  ]
+}

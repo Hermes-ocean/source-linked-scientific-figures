@@ -1,0 +1,7 @@
+time,response,condition,sem
+0,1.0,control,0.10
+1,1.2,control,0.12
+2,1.1,control,0.11
+0,1.0,treated,0.10
+1,1.8,treated,0.18
+2,2.4,treated,0.24
