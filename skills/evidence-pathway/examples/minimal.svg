@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="240" viewBox="0 0 576 240">
+<title>Synthetic example only: A inhibits B</title>
+<defs><marker id="inhibition" markerWidth="10" markerHeight="14" refX="5" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M5 1 L5 13" stroke="#333" stroke-width="2"/></marker></defs>
+<g id="compartments"><rect x="12" y="12" width="552" height="216" rx="16" fill="#f3f6f8" stroke="#888"/><text x="28" y="40" font-family="sans-serif" font-size="16">Cytoplasm — synthetic example</text></g>
+<g id="relations"><path id="r1" d="M206 110 L370 110" fill="none" stroke="#333" stroke-width="2" marker-end="url(#inhibition)"><title>demo paragraph 1: A inhibits B</title></path></g>
+<g id="entities" fill="white" stroke="#0072B2" stroke-width="2"><rect id="A" x="76" y="80" width="130" height="60" rx="12"/><rect id="B" x="370" y="80" width="130" height="60" rx="12"/></g>
+<g id="labels" font-family="sans-serif" font-size="20" text-anchor="middle"><text x="141" y="117">A</text><text x="435" y="117">B</text></g>
+<g id="legend" font-family="sans-serif" font-size="14"><path d="M35 182 L95 182" stroke="#333" stroke-width="2" marker-end="url(#inhibition)"/><text x="112" y="187">Inhibition; rounded boxes: proteins</text><text x="35" y="211">Source: demo, paragraph 1. Species unspecified.</text></g>
+</svg>
