@@ -1,0 +1,17 @@
+{
+  "title":"Synthetic branch and feedback demonstration — not experimental evidence",
+  "width":900,"height":580,"legend_at":[38,455],
+  "evidence":{"demo":{"source":"synthetic example description","locator":"paragraph 1","quote":"A activates B and inhibits C; B associates with C. C inhibits A in feedback."}},
+  "compartments":[{"id":"cyto","label":"Cytoplasm (synthetic)","x":20,"y":20,"w":860,"h":390}],
+  "nodes":[
+    {"id":"A","label":"Protein A","kind":"protein","x":90,"y":175,"w":150,"h":60,"evidence":["demo"]},
+    {"id":"B","label":"Protein B","kind":"protein","x":470,"y":85,"w":150,"h":60,"evidence":["demo"]},
+    {"id":"C","label":"Protein C","kind":"protein","x":470,"y":270,"w":150,"h":60,"evidence":["demo"]}
+  ],
+  "edges":[
+    {"id":"activate","source":"A","target":"B","kind":"activation","evidence":["demo"]},
+    {"id":"inhibit","source":"A","target":"C","kind":"inhibition","evidence":["demo"]},
+    {"id":"associate","source":"B","target":"C","kind":"association","evidence":["demo"]},
+    {"id":"feedback","source":"C","target":"A","kind":"inhibition","label":"feedback","label_at":[330,370],"via":[[710,300],[710,385],[165,385]],"evidence":["demo"]}
+  ]
+}
