@@ -227,10 +227,19 @@ def compose(spec_path, out):
             return options[name]
         points = [port(a, edge.get('source_port'), via[0] if via else cb)] + via + [port(b, edge.get('target_port'), via[-1] if via else ca)]
         relation = edge.get('relation', 'flow')
-        if relation not in ('activation', 'inhibition', 'transport', 'flow', 'association'):
+        if relation not in ('activation', 'inhibition', 'transport', 'flow', 'association', 'material', 'energy', 'information', 'sequence'):
             raise ValueError('unknown relation: ' + relation)
         g = el(base, 'g', id=gid)
-        marker = None if relation in ('association', 'inhibition') else 'url(#ga-marker-activation)'
+        marker = None
+        if relation not in ('association', 'inhibition'):
+            marker_id = gid + '--arrow-marker'
+            if marker_id in ids:
+                raise ValueError('marker ID collision: ' + marker_id)
+            ids.add(marker_id)
+            mark = el(defs, 'marker', id=marker_id, viewBox='0 0 10 10', refX=9, refY=4.5,
+                      markerWidth=10, markerHeight=10, orient='auto', markerUnits='userSpaceOnUse')
+            el(mark, 'path', d='M0,0 L9,4.5 L0,9 z', fill=edge.get('color', '#334155'))
+            marker = 'url(#' + marker_id + ')' 
         terminal = None
         if relation == 'inhibition':
             dx, dy = points[-1][0]-points[-2][0], points[-1][1]-points[-2][1]
@@ -243,15 +252,19 @@ def compose(spec_path, out):
             terminal = [bx-9*uy, by+9*ux, bx+9*uy, by-9*ux]
         el(g, 'path', d='M'+' L'.join(f'{x:g},{y:g}' for x, y in points), fill='none',
            stroke=edge.get('color', '#334155'), stroke_width=2.3, marker_end=marker,
-           stroke_dasharray='8 5' if edge.get('uncertain') else None)
+           stroke_dasharray='8 5' if edge.get('uncertain') else edge.get('dash'))
         if terminal:
             el(g, 'line', x1=terminal[0], y1=terminal[1], x2=terminal[2], y2=terminal[3],
                stroke=edge.get('color', '#334155'), stroke_width=2.8)
         entry.update(source=edge['from'], target=edge['to'], relation=relation,
                      uncertain=bool(edge.get('uncertain')), source_port=edge.get('source_port'), target_port=edge.get('target_port'), points=points)
         if edge.get('label'):
-            mid = [(points[0][i]+points[-1][i])/2 for i in range(2)]
-            el(g, 'text', x=mid[0], y=mid[1]-12, text_anchor='middle', font_size=23,
+            if edge.get('label_position') is not None:
+                lx, ly = map(num, edge['label_position'])
+            else:
+                start, end = max(zip(points, points[1:]), key=lambda ab: math.dist(*ab))
+                lx, ly = (start[0]+end[0])/2, (start[1]+end[1])/2-12
+            el(g, 'text', x=lx, y=ly, text_anchor='middle', font_size=edge.get('font_size',23),
                fill='#334155').text = edge['label']
         # Connectors are above shapes but terminate at their borders. Review crossings.
     out.parent.mkdir(parents=True, exist_ok=True)

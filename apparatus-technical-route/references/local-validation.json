@@ -44,11 +44,44 @@
     {
       "check": "portable UTF-8 package, size limits and no embedded token/local author path",
       "status": "passed"
+    },
+    {
+      "check": "detect ambiguous shared routes with different relation types",
+      "status": "passed"
+    },
+    {
+      "check": "arrowhead uses edge color",
+      "status": "passed"
+    },
+    {
+      "check": "explicit label position retained in real SVG",
+      "status": "passed"
+    },
+    {
+      "check": "unrelated entity crossed by route detected",
+      "status": "passed"
+    },
+    {
+      "check": "out-of-canvas entity detected",
+      "status": "passed"
+    },
+    {
+      "check": "unreadable final-size text detected",
+      "status": "passed"
+    },
+    {
+      "check": "border touching distinguished from interior crossing",
+      "status": "passed"
+    },
+    {
+      "check": "cycle uses inhibitory bar rather than activating arrow",
+      "status": "passed"
+    },
+    {
+      "check": "modified colored figure renders to actual PNG and PDF",
+      "status": "passed"
     }
   ],
-  "version": "2.0.0",
-  "visual_inspection": {
-    "route_png": "inspected, readable labels and directional branches",
-    "chart_png": "inspected, visible series, error bars and units"
-  }
+  "version": "3.0.0",
+  "visual_review": "Inspected revised synthetic PNG; separated shared material/signal route after first review, then rerendered and inspected. No formal-case result claimed."
 }

@@ -150,4 +150,3 @@ report={'scope':'local synthetic checks only; no official-case performance claim
 (ROOT/'validation-report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 print(json.dumps(report,indent=2))
 sys.exit(1 if any(x['status']=='failed' for x in checks) else 0)
-
